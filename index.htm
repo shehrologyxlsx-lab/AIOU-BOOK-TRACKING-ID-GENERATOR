@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIOU BOOK Tracking ID Generator</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            flex-direction: column;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            max-width: 90%;
+        }
+        h2 {
+            /* Heading Renamed */
+            text-align: center;
+            color: #1a1a1a;
+            border-bottom: 24px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            color: #333;
+        }
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        
+        /* FOOTER & CREATOR STYLES */
+        .footer-content {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .footer-content a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .footer-content a:hover {
+            text-decoration: underline;
+        }
+        .visitor-count {
+            /* Total Views: text remove hone ki wajah se padding aur margin adjust kiye gaye hain */
+            margin-top: 10px;
+            padding: 5px;
+            background: #eaf4ff;
+            border-radius: 5px;
+            display: inline-block;
+            font-size: 0.8em;
+        }
+        .visitor-count img {
+            vertical-align: middle;
+        }
+
+        /* CUSTOM MODAL STYLES (Unchanged) */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.5); 
+        }
+        .modal-content {
+            background-color: #ffffff;
+            margin: 10% auto; 
+            padding: 25px; 
+            border-radius: 10px;
+            width: 80%;
+            max-width: 350px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #000;
+        }
+        .copy-button {
+            background-color: #28a745; 
+            margin-top: 10px;
+        }
+        .copy-button:hover {
+            background-color: #1e7e34;
+        }
+
+        /* NASTALIQ FONT APPLIED HERE */
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', 'Tahoma', Arial, sans-serif;
+            text-align: right; 
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .link-button {
+            background-color: #dc3545; 
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .link-button:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>AIOU BOOK TRACKING ID GENERATOR</h2>
+        
+        <label for="degree">Select Program:</label>
+        <select id="degree">
+            <option value="Matric">MATRIC</option>
+            <option value="FA">FA</option>
+            <option value="BA">BA</option>
+        </select>
+
+        <label for="year">Enter Year:</label>
+        <input type="number" id="year" placeholder="Example: 2023">
+        
+        <label for="semester">Select Semester:</label>
+        <select id="semester">
+            <option value="Autumn">Autumn</option>
+            <option value="Spring">Spring</option>
+        </select>
+
+        <label for="regid">Enter Registration ID:</label>
+        <input type="text" id="regid" placeholder="Example: 0000001234">
+
+        <button onclick="generateTrackingID()">Generate Tracking ID</button>
+        
+    </div>
+    
+    <div class="footer-content">
+        <p>Created by 
+            <a href="https://www.instagram.com/Shehrology" target="_blank">Shehryar Khan</a>
+        </p>
+        
+        <div class="visitor-count">
+             <a href="https://www.hitwebcounter.com/" target="_blank">
+             <img src="https://hitwebcounter.com/counter/counter.php?page=21462435&style=0007&nbdigits=1&type=page&initCount=0" title="Free Tools" Alt="Free Tools" border="0" />
+             </a>
+        </div>
+    </div>
+
+    <div id="idModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('idModal')">&times;</span>
+        <h3>Your Tracking ID is:</h3>
+        <span id="modalTrackingID"></span>
+        <button id="copyButton" class="copy-button">Copy Tracking ID</button>
+      </div>
+    </div>
+
+    <div id="linkModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('linkModal')">&times;</span>
+            <div class="urdu-text">
+                <p style="font-weight: bold; color: #007bff; font-size: 1.2em;">ٹریکنگ کا اگلا مرحلہ 📢</p>
+                <p>پھر نیچے دیا گیا لنک کھولیں اور مکمل نمبر لکھ کر ٹریک کریں۔ اگر یونیورسٹی نے آپ کی بُک پوسٹ کی ہو تو وہاں تفصیل نظر آ جائے گی۔</p>
+                <a href="https://ep.gov.pk/track.asp" target="_blank" class="link-button">
+                    ٹریکنگ لنک کھولیں (Pakistan Post Office Tracking)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal variables
+        const idModal = document.getElementById("idModal");
+        const linkModal = document.getElementById("linkModal");
+        const modalIDDisplay = document.getElementById("modalTrackingID");
+        const copyBtn = document.getElementById("copyButton");
+
+        // General close function for both modals
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+        
+        function openIdModal(id) {
+            modalIDDisplay.innerText = id;
+            copyBtn.onclick = () => {
+                copyTextToClipboard(id);
+                closeModal('idModal'); // ID modal band karein
+                openLinkModal();        // Link modal foran kholein
+            };
+            idModal.style.display = "block";
+        }
+        
+        function openLinkModal() {
+            linkModal.style.display = "block";
+        }
+
+        // Window par click hone par modal band karna
+        window.onclick = function(event) {
+          if (event.target == idModal) {
+            closeModal('idModal');
+          } else if (event.target == linkModal) {
+            closeModal('linkModal');
+          }
+        }
+
+        // Function to copy text to clipboard
+        async function copyTextToClipboard(text) {
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (err) {
+            console.error('Could not copy text: ', err);
+          }
+        }
+
+        function generateTrackingID() {
+            let year = document.getElementById("year").value;
+            let semester = document.getElementById("semester").value;
+            let degree = document.getElementById("degree").value;
+            let regid = document.getElementById("regid").value;
+            
+            // Validation Check for Year
+            if (!year || year.length !== 4 || isNaN(year)) {
+                alert("Please enter a valid 4-digit Year (e.g., 2023).");
+                return;
+            }
+
+            // Validation Check for Registration ID length
+            if (!regid || regid.length < 10) {
+                 alert("Please ensure the Registration ID has 10 digits (e.g., 0000001234).");
+                 return;
+            }
+
+            // Clean the Registration ID
+            regid = regid.trim(); 
+            
+            let yearLastTwo = year.slice(-2);
+            let semesterCode = "";
+            
+            // Logic for Semester Code based on Program and Semester
+            if (semester === "Autumn") {
+                semesterCode = (degree === "BA") ? "13" : "03";
+            } else if (semester === "Spring") {
+                semesterCode = (degree === "BA") ? "11" : "01";
+            }
+            
+            // Complete Tracking ID structure: A + YY + SS + Student ID
+            let trackingID = `A${yearLastTwo}${semesterCode}${regid}`;
+            
+            // Show the custom ID modal
+            openIdModal(trackingID);
+        }
+    </script>
+</body>
+</html>
